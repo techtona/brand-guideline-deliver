@@ -13,15 +13,16 @@ export const brand = {
     "Deliver adalah kemitraan broiler — kami satukan permodalan, sapronak berkualitas, dan akses pasar dalam satu sistem yang terukur, supaya peternak bisa fokus beternak dengan kepastian.",
 } as const;
 
+/** Side menu entries. `keywords` widen search (ID + EN synonyms). */
 export const navItems = [
-  { id: "cover", label: "00 · Cover" },
-  { id: "story", label: "01 · Story" },
-  { id: "logo", label: "02 · Logo" },
-  { id: "color", label: "03 · Color" },
-  { id: "type", label: "04 · Type" },
-  { id: "tone", label: "05 · Voice" },
-  { id: "imagery", label: "06 · Imagery" },
-  { id: "apps", label: "07 · Apps" },
+  { id: "cover", label: "00 · Cover", title: "Cover", keywords: "home awal judul" },
+  { id: "story", label: "01 · Story", title: "Brand Story", keywords: "cerita misi visi problem masalah peternak kemitraan essence" },
+  { id: "logo", label: "02 · Logo", title: "Logo", keywords: "logo simbol symbol unduh download svg png pdf app icon clear space ukuran minimum" },
+  { id: "color", label: "03 · Color", title: "Color", keywords: "warna palet palette navy merah red amber kuning hex rgb cmyk" },
+  { id: "type", label: "04 · Type", title: "Typography", keywords: "tipografi font huruf open sans hierarchy heading" },
+  { id: "tone", label: "05 · Voice", title: "Voice & Tone", keywords: "tone suara gaya bahasa copywriting caption kata" },
+  { id: "imagery", label: "06 · Imagery", title: "Imagery", keywords: "foto gambar photo maskot mascot ikon icon unduh download" },
+  { id: "apps", label: "07 · Apps", title: "Applications", keywords: "aplikasi kartu nama business card sosmed social media instagram slide presentasi button ui" },
 ] as const;
 
 export const problems = [

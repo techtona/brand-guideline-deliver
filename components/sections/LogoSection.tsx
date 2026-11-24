@@ -3,14 +3,31 @@ import { logoRules } from "@/lib/brand";
 
 const primaryStages = ["logo-stage--paper", "", "logo-stage--neutral"];
 
-const logoDownloads = [
-  { file: "deliver-logo-primary.svg", label: "Logo — primary" },
-  { file: "deliver-logo-reverse.svg", label: "Logo — reverse (latar gelap)" },
-  { file: "deliver-logo-mono-black.svg", label: "Logo — mono hitam" },
-  { file: "deliver-logo-mono-white.svg", label: "Logo — mono putih" },
-  { file: "deliver-symbol-primary.svg", label: "Simbol — primary" },
-  { file: "deliver-symbol-reverse.svg", label: "Simbol — reverse" },
+type Variant = {
+  name: string;
+  label: string;
+  stage: "paper" | "neutral" | "navy" | "dark";
+  png: number[];
+};
+
+const ASSET = "/brand-assets/logo";
+
+const logoVariants: Variant[] = [
+  { name: "deliver-logo-primary", label: "Logo · Primary", stage: "paper", png: [1000, 2000, 4000] },
+  { name: "deliver-logo-reverse", label: "Logo · Reverse", stage: "navy", png: [1000, 2000, 4000] },
+  { name: "deliver-logo-mono-black", label: "Logo · Mono hitam", stage: "neutral", png: [1000, 2000, 4000] },
+  { name: "deliver-logo-mono-white", label: "Logo · Mono putih", stage: "dark", png: [1000, 2000, 4000] },
+  { name: "deliver-symbol-primary", label: "Simbol · Primary", stage: "paper", png: [512, 1024, 2048] },
+  { name: "deliver-symbol-reverse", label: "Simbol · Reverse", stage: "navy", png: [512, 1024, 2048] },
+  { name: "deliver-symbol-mono-black", label: "Simbol · Mono hitam", stage: "neutral", png: [512, 1024, 2048] },
+  { name: "deliver-symbol-mono-white", label: "Simbol · Mono putih", stage: "dark", png: [512, 1024, 2048] },
 ];
+
+const appIcons = [
+  { name: "deliver-app-icon-light", label: "App icon · Light", stage: "neutral" as const },
+  { name: "deliver-app-icon-dark", label: "App icon · Dark", stage: "neutral" as const },
+];
+
 
 export function LogoSection() {
   return (
@@ -104,17 +121,54 @@ export function LogoSection() {
           Paket lengkap berisi SVG, PDF, PNG (hingga 4000px), dan app icon dalam varian primary,
           reverse, mono hitam, dan mono putih.
         </p>
-        <div className="grid grid-2 mt-m">
-          <a className="dbtn dbtn--primary dl-btn" href="/brand-assets/deliver-logo-kit.zip" download>
-            Logo kit lengkap (.zip) <span className="ar">↓</span>
-          </a>
-          <div className="dl-list">
-            {logoDownloads.map(({ file, label }) => (
-              <a key={file} href={`/brand-assets/logo/svg/${file}`} download>
-                {label} <span className="mono grey">SVG</span>
-              </a>
-            ))}
-          </div>
+        <a className="dbtn dbtn--primary dl-btn dl-kit mt-m" href="/brand-assets/deliver-logo-kit.zip" download>
+          Logo kit lengkap (.zip · 3 MB) <span className="ar">↓</span>
+        </a>
+        <p className="mono grey mt-s" style={{ fontSize: 12 }}>
+          Atau unduh satuan di bawah. SVG untuk web &amp; Figma · PNG transparan untuk sosmed &amp;
+          slide (angka = lebar px) · PDF untuk percetakan.
+        </p>
+
+        <div className="dl-grid mt-m">
+          {logoVariants.map((v) => (
+            <div className="dl-card" key={v.name}>
+              <div className={`dl-card__art dl-card__art--${v.stage}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${ASSET}/svg/${v.name}.svg`} alt={v.label} loading="lazy" />
+              </div>
+              <div className="dl-card__body">
+                <span className="dl-card__name">{v.label}</span>
+                <div className="dl-card__fmts">
+                  <a href={`${ASSET}/svg/${v.name}.svg`} download>SVG</a>
+                  {v.png.map((w) => (
+                    <a key={w} href={`${ASSET}/png/${v.name}-${w}w.png`} download title={`PNG ${w}px`}>
+                      PNG {w}
+                    </a>
+                  ))}
+                  <a href={`${ASSET}/pdf/${v.name}.pdf`} download>PDF</a>
+                </div>
+              </div>
+            </div>
+          ))}
+          {appIcons.map((v) => (
+            <div className="dl-card" key={v.name}>
+              <div className={`dl-card__art dl-card__art--${v.stage} dl-card__art--icon`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${ASSET}/app-icon/${v.name}-512.png`} alt={v.label} loading="lazy" />
+              </div>
+              <div className="dl-card__body">
+                <span className="dl-card__name">{v.label}</span>
+                <div className="dl-card__fmts">
+                  <a href={`${ASSET}/app-icon/${v.name}.svg`} download>SVG</a>
+                  {[180, 512, 1024].map((w) => (
+                    <a key={w} href={`${ASSET}/app-icon/${v.name}-${w}.png`} download title={`PNG ${w}px`}>
+                      PNG {w}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
