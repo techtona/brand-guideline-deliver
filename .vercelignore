@@ -1,3 +1,5 @@
 # Original hand-off material — kept in the repo for reference, never deployed.
-source/
-*.zip
+# Anchor to the repo root: a bare "*.zip" also drops the downloadable kits in
+# public/brand-assets/ (logo + mascot), which made those buttons 404 in prod.
+/source/
+/Brand Guideline Deliver.zip
