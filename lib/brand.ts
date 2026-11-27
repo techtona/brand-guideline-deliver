@@ -105,9 +105,9 @@ export const secondaryColors: Swatch[] = [
     use: "Body copy, sub-heading, ikon sekunder pada latar terang.",
   },
   {
-    name: "Off-White",
-    hex: "#F6F4F0",
-    rgb: "246 · 244 · 240",
+    name: "White",
+    hex: "#FFFFFF",
+    rgb: "255 · 255 · 255",
     use: "Latar utama dokumen, kartu, ruang napas.",
     outlined: true,
   },
@@ -127,7 +127,7 @@ export const secondaryColors: Swatch[] = [
 ];
 
 export const usageRatio = [
-  { label: "Off-white / neutrals — 55%", short: "55%", flex: 55, bg: "#F6F4F0", fg: "#17191C", outlined: true },
+  { label: "White / neutrals — 55%", short: "55%", flex: 55, bg: "#FFFFFF", fg: "#17191C", outlined: true },
   { label: "Deliver Navy — 25%", short: "25%", flex: 25, bg: "#082852", fg: "#ffffff" },
   { label: "Ink (text) — 10%", short: "10%", flex: 10, bg: "#17191C", fg: "#ffffff" },
   { label: "Deliver Red — 7%", short: "7%", flex: 7, bg: "#E12B1A", fg: "#ffffff" },

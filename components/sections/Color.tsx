@@ -34,7 +34,7 @@ export function Color() {
           <h2 className="h-section">Navy yang tenang dan tegas, merah sebagai energinya.</h2>
           <p className="lead mt-m">
             Deliver Navy membawa kepercayaan dan kepastian; Deliver Red memberi energi pada aksen dan
-            highlight; netral hangat menjaga dokumen tetap bersih dan terbaca; amber dari bulu logo dipakai
+            highlight; putih dan netral menjaga dokumen tetap bersih dan terbaca; amber dari bulu logo dipakai
             hemat untuk highlight dan data.
           </p>
         </div>

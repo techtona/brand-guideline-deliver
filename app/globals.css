@@ -16,10 +16,10 @@
   --ink:#17191C;        /* warm near-black */
   --charcoal:#33373E;   /* secondary dark text */
   --grey:#8A8D92;       /* muted */
-  --grey-line:#E5E1DA;  /* hairlines */
-  --offwhite:#F6F4F0;   /* warm paper */
+  --grey-line:#E3E6EA;  /* hairlines (cool, no cream) */
+  --offwhite:#FFFFFF;   /* page white — cream #F6F4F0 retired */
   --paper:#FFFFFF;
-  --neutral-200:#ECE9E3;
+  --neutral-200:#EEF0F3;
 
   /* Accent */
   --amber:#FBB13F;       /* top feather of the logo */
@@ -264,9 +264,9 @@ p{ line-height:1.65; color:var(--charcoal); }
    IMAGERY & ICONS
    ============================================================ */
 .ph{ position:relative; background:
-   repeating-linear-gradient(135deg, #ECE8E1 0 2px, transparent 2px 11px), var(--offwhite);
+   repeating-linear-gradient(135deg, #EEF0F3 0 2px, transparent 2px 11px), var(--offwhite);
    border:1px solid var(--grey-line); border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.ph span{ font-family:var(--mono); font-size:12px; color:#a59f93; letter-spacing:.06em; text-align:center; padding:14px; }
+.ph span{ font-family:var(--mono); font-size:12px; color:var(--grey); letter-spacing:.06em; text-align:center; padding:14px; }
 .ph img{ width:100%; height:100%; object-fit:cover; }
 .ph--portrait{ aspect-ratio:3/4; grid-row:span 2; }
 .ph--landscape{ aspect-ratio:4/3; }
@@ -343,7 +343,7 @@ p{ line-height:1.65; color:var(--charcoal); }
 .dbtn--primary{ background:var(--navy); color:#fff; }
 .dbtn--hover{ background:var(--navy-deep); color:#fff; }
 .dbtn--ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--ink); }
-.dbtn--disabled{ background:var(--neutral-200); color:#b4b0a8; }
+.dbtn--disabled{ background:var(--neutral-200); color:#A9ADB3; }
 .dbtn .ar{ font-family:var(--mono); font-size:13px; }
 .state-k{ font-family:var(--mono); font-size:10px; color:var(--grey); letter-spacing:.08em; text-transform:uppercase; margin-bottom:7px; }
 
@@ -399,6 +399,7 @@ p{ line-height:1.65; color:var(--charcoal); }
 .dl-card__art{ height:130px; display:flex; align-items:center; justify-content:center; padding:24px; }
 .dl-card__art img{ max-width:100%; max-height:100%; width:auto; height:auto; }
 .dl-card__art--icon img{ height:82px; border-radius:18px; }
+.dl-card__art--round img{ border-radius:50%; }
 .dl-card__art--paper{ background:var(--paper); border-bottom:1px solid var(--grey-line); }
 .dl-card__art--neutral{ background:var(--neutral-200); }
 .dl-card__art--navy{ background:var(--navy); }

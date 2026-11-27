@@ -28,6 +28,16 @@ const appIcons = [
   { name: "deliver-app-icon-dark", label: "App icon · Dark", stage: "neutral" as const },
 ];
 
+// Square, full-bleed, no transparency: WhatsApp / social avatars crop these to a circle.
+const profilePics = [
+  { name: "deliver-profile-symbol-navy", label: "Foto profil · Simbol · Navy" },
+  { name: "deliver-profile-symbol-white", label: "Foto profil · Simbol · Putih" },
+  { name: "deliver-profile-symbol-dark", label: "Foto profil · Simbol · Gelap" },
+  { name: "deliver-profile-stacked-navy", label: "Foto profil · + DELIVER · Navy" },
+  { name: "deliver-profile-stacked-white", label: "Foto profil · + DELIVER · Putih" },
+  { name: "deliver-profile-stacked-dark", label: "Foto profil · + DELIVER · Gelap" },
+];
+
 
 export function LogoSection() {
   return (
@@ -51,7 +61,7 @@ export function LogoSection() {
           ))}
         </div>
         <p className="mono grey mt-s" style={{ fontSize: 12 }}>
-          Selalu tampilkan logo di latar terang dengan kontras cukup — putih, off-white, atau netral
+          Selalu tampilkan logo di latar terang dengan kontras cukup — putih atau netral
           terang.
         </p>
 
@@ -126,7 +136,8 @@ export function LogoSection() {
         </a>
         <p className="mono grey mt-s" style={{ fontSize: 12 }}>
           Atau unduh satuan di bawah. SVG untuk web &amp; Figma · PNG transparan untuk sosmed &amp;
-          slide (angka = lebar px) · PDF untuk percetakan.
+          slide (angka = lebar px) · PDF untuk percetakan · Foto profil 1080px untuk grup &amp; akun
+          WhatsApp (aman dipotong bulat).
         </p>
 
         <div className="dl-grid mt-m">
@@ -165,6 +176,22 @@ export function LogoSection() {
                       PNG {w}
                     </a>
                   ))}
+                </div>
+              </div>
+            </div>
+          ))}
+          {profilePics.map((v) => (
+            <div className="dl-card" key={v.name}>
+              <div className="dl-card__art dl-card__art--neutral dl-card__art--icon dl-card__art--round">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${ASSET}/profile/${v.name}-1080.png`} alt={v.label} loading="lazy" />
+              </div>
+              <div className="dl-card__body">
+                <span className="dl-card__name">{v.label}</span>
+                <div className="dl-card__fmts">
+                  <a href={`${ASSET}/profile/${v.name}-1080.png`} download title="PNG 1080×1080px">
+                    PNG 1080
+                  </a>
                 </div>
               </div>
             </div>
